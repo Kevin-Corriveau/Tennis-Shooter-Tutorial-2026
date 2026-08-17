@@ -11,7 +11,7 @@ import static edu.wpi.first.units.Units.Volts;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.subsystems.Shooter;
+import frc.robot.subsystems.shooter.Shooter;
 
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
@@ -60,8 +60,8 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopPeriodic() {
-    System.out.println("velocity" + shooter.getvVelocity().in(RotationsPerSecond));
-    System.out.println("voltage" + shooter.getVoltage().in(Volts));
+    System.out.println("velocity is " + shooter.getvVelocity().in(RotationsPerSecond) + " RPM");
+    System.out.println("voltage is " + shooter.getVoltage().in(Volts) + " Volts");
   }
 
   @Override

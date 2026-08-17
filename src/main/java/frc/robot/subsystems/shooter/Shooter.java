@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.shooter;
 
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -40,14 +40,13 @@ public class Shooter extends SubsystemBase {
 
         CANcoderConfiguration CANcoderConfig = new CANcoderConfiguration();
 
-        CANcoderConfig.MagnetSensor.withSensorDirection(SensorDirectionValue.Clockwise_Positive);
-
+        CANcoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
 
 
         this.CANcoder.getConfigurator().apply(CANcoderConfig);
         this.motor.getConfigurator().apply(motorConfig);
         
-        this.setDefaultCommand(this.run(this::stop));
+        this.setDefaultCommand(stopCmd());
     }
 
     public void stop() {
@@ -64,7 +63,7 @@ public class Shooter extends SubsystemBase {
     }
 
     public Command stopCmd() {
-        return this.runOnce(this::stop);
+        return this.run(this::stop);
     }
 
 
