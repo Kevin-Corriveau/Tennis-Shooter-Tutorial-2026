@@ -1,6 +1,5 @@
 package frc.robot.subsystems.shooter;
 
-
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.VelocityVoltage;
@@ -13,17 +12,14 @@ import com.ctre.phoenix6.signals.SensorDirectionValue;
 
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class Shooter extends SubsystemBase {
+public class Shooter {
     private final TalonFX motor = new TalonFX(ShooterConstants.MOTOR_ID);
-    private final CANcoder CANcoder = new CANcoder(ShooterConstants.CANCODER_ID);
+    private final CANcoder cancoder = new CANcoder(ShooterConstants.CANCODER_ID);
 
-    private final VelocityVoltage velocityVoltage = new VelocityVoltage(0);
+    private final VelocityVoltage velocityVoltage = new VelocityVoltage(ShooterConstants.SPIN_VELOCITY);
 
     public Shooter() {
-
         TalonFXConfiguration motorConfig = new TalonFXConfiguration();
 
         motorConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
@@ -38,48 +34,33 @@ public class Shooter extends SubsystemBase {
         motorConfig.Slot0.kS = ShooterConstants.KS;
         motorConfig.Slot0.kV = ShooterConstants.KV;
 
+        motor.getConfigurator().apply(motorConfig);
+
         CANcoderConfiguration CANcoderConfig = new CANcoderConfiguration();
 
         CANcoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
 
+        cancoder.getConfigurator().apply(CANcoderConfig);
+    }
 
-        this.CANcoder.getConfigurator().apply(CANcoderConfig);
-        this.motor.getConfigurator().apply(motorConfig);
-        
-        this.setDefaultCommand(stopCmd());
+    public Voltage getVoltage() {
+        return motor.getMotorVoltage().getValue();
+    }
+
+    public AngularVelocity getVelocity() {
+        return cancoder.getVelocity().getValue();
     }
 
     public void stop() {
-        this.motor.stopMotor();
+        motor.stopMotor();
     }
 
-    public void spinVoltage(double volts) {
-        this.motor.setVoltage(volts);
+    public void spinVoltage() {
+        motor.setVoltage(ShooterConstants.SPIN_VOLTAGE);
     }
 
-    public void spinVelocity(AngularVelocity velocity) {
-        this.motor.setControl(this.velocityVoltage
-            .withVelocity(velocity));
+    public void spinVelocity() {
+        motor.setControl(velocityVoltage);
     }
 
-    public Command stopCmd() {
-        return this.run(this::stop);
-    }
-
-
-    public Command velocityVoltageCmd(AngularVelocity velocity) {
-        return this.run(()->spinVelocity(velocity));
-    }
-
-    public Command voltageSpinCmd() {
-        return this.run(() -> spinVoltage(ShooterConstants.SPIN_VOLTAGE));
-    }
-
-    public AngularVelocity getvVelocity(){
-        return CANcoder.getVelocity().getValue();
-    }
-
-    public Voltage getVoltage(){
-        return motor.getMotorVoltage().getValue();
-    }
 }
