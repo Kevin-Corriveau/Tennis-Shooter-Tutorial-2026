@@ -10,7 +10,6 @@ public abstract class ShooterConstants {
     public static final int CANCODER_ID = 10;
 
     public static final double KP = 0.5;
-    ;
     public static final double KS = 0;
     public static final double KV = 1;
                 
