@@ -67,15 +67,15 @@ public class Shooter extends SubsystemBase {
     }
 
 
-    public Command velocityVoltageCmd(AngularVelocity velocity) {
-        return this.run(()->spinVelocity(velocity));
+    public Command velocityVoltageCmd() {
+        return this.run(()->spinVelocity(ShooterConstants.SPIN_VELOCITY));
     }
 
     public Command voltageSpinCmd() {
         return this.run(() -> spinVoltage(ShooterConstants.SPIN_VOLTAGE));
     }
 
-    public AngularVelocity getvVelocity(){
+    public AngularVelocity getVelocity(){
         return CANcoder.getVelocity().getValue();
     }
 

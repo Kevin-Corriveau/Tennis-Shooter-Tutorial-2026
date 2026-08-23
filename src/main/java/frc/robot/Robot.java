@@ -60,8 +60,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopPeriodic() {
-    System.out.println("velocity is " + shooter.getvVelocity().in(RotationsPerSecond) + " RPM");
-    System.out.println("voltage is " + shooter.getVoltage().in(Volts) + " Volts");
+    System.out.println("velocity is " + shooter.getVelocity().in(RotationsPerSecond) + " RPS" + " and voltage is " + shooter.getVoltage().in(Volts) + " Volts");
   }
 
   @Override

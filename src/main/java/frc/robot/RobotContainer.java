@@ -18,7 +18,7 @@ public class RobotContainer {
 
   private void configureBindings() {
     ButtonConstants.velocityVoltageShoot
-      .whileTrue(shooter.velocityVoltageCmd(ShooterConstants.SPIN_VELOCITY));
+      .whileTrue(shooter.velocityVoltageCmd());
     
     ButtonConstants.voltageShoot
       .whileTrue(shooter.voltageSpinCmd());
